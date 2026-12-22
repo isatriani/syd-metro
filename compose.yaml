@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      TFNSW_API_KEY: ${TFNSW_API_KEY:-}
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    depends_on: [web]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Set TUNNEL_TOKEN in .env}

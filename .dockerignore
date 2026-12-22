@@ -1,0 +1,5 @@
+.git
+.env
+.cache
+node_modules
+test

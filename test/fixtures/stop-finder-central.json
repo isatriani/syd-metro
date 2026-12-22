@@ -1,0 +1,163 @@
+{
+ "locations": [
+  {
+   "id": "200060",
+   "isGlobalId": true,
+   "name": "Central Station, Sydney",
+   "disassembledName": "Central Station",
+   "coord": [
+    -33.884024,
+    151.206203
+   ],
+   "type": "stop",
+   "matchQuality": 1000,
+   "isBest": true,
+   "parent": {
+    "id": "placeID:95301001:1",
+    "name": "Sydney",
+    "type": "locality"
+   },
+   "properties": {
+    "stopId": "10101100",
+    "mainLocality": "Sydney"
+   },
+   "modes": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    11
+   ]
+  },
+  {
+   "id": "poiID:858271813:95301001:-1:Central Station Hotel:Sydney:Central Station Hotel:ANY:POI:4889420:3756757:GDAV:nsw",
+   "name": "Central Station Hotel, Sydney",
+   "disassembledName": "Central Station Hotel",
+   "coord": [
+    -33.879308,
+    151.209493
+   ],
+   "type": "poi",
+   "matchQuality": 243,
+   "isBest": false,
+   "parent": {
+    "id": "placeID:95301001:-1",
+    "name": "Sydney",
+    "type": "locality"
+   }
+  },
+  {
+   "id": "streetID:1500000018::95384014:-1:Station St:Central Tilba:Station St::Station St: 2546:ANY:DIVA_STREET:4776024:4022999:GDAV:nsw:0",
+   "name": "Station St, Central Tilba",
+   "disassembledName": "Station St",
+   "coord": [
+    -36.312509,
+    150.074323
+   ],
+   "streetName": "Station St",
+   "postCode": " 2546",
+   "type": "street",
+   "matchQuality": 242,
+   "isBest": false,
+   "parent": {
+    "id": "placeID:95384014:-1",
+    "name": "Central Tilba",
+    "type": "locality"
+   }
+  },
+  {
+   "id": "poiID:858291923:95384014:-1:Central Tilba Fire Station:Central Tilba:Central Tilba Fire Station:ANY:POI:4776412:4023551:GDAV:nsw",
+   "name": "Central Tilba Fire Station, Central Tilba",
+   "disassembledName": "Central Tilba Fire Station",
+   "coord": [
+    -36.317367,
+    150.078835
+   ],
+   "type": "poi",
+   "matchQuality": 239,
+   "isBest": false,
+   "parent": {
+    "id": "placeID:95384014:-1",
+    "name": "Central Tilba",
+    "type": "locality"
+   }
+  },
+  {
+   "id": "poiID:858291921:95367013:-1:Central Coast Fire Station:Charmhaven:Central Coast Fire Station:ANY:POI:4918715:3686334:GDAV:nsw",
+   "name": "Central Coast Fire Station, Charmhaven",
+   "disassembledName": "Central Coast Fire Station",
+   "coord": [
+    -33.23488,
+    151.492365
+   ],
+   "type": "poi",
+   "matchQuality": 239,
+   "isBest": false,
+   "parent": {
+    "id": "placeID:95367013:-1",
+    "name": "Charmhaven",
+    "type": "locality"
+   }
+  },
+  {
+   "id": "G50001",
+   "isGlobalId": true,
+   "name": "Adelaide Central Bus Station, Franklin St, South Australia",
+   "disassembledName": "Adelaide Central Bus Station, Franklin St",
+   "coord": [
+    -34.927477,
+    138.595501
+   ],
+   "type": "stop",
+   "matchQuality": 975,
+   "isBest": false,
+   "parent": {
+    "id": "placeID:95501001:95501001",
+    "name": "South Australia",
+    "type": "locality"
+   },
+   "properties": {
+    "stopId": "10102932",
+    "mainLocality": "South Australia"
+   },
+   "modes": [
+    7
+   ]
+  },
+  {
+   "id": "poiID:858292625:95301001:-1:Sydney Police Station, Central St:Sydney:Sydney Police Station, Central St:ANY:POI:4889236:3756339:GDAV:nsw",
+   "name": "Sydney Police Station, Central St, Sydney",
+   "disassembledName": "Sydney Police Station, Central St",
+   "coord": [
+    -33.875616,
+    151.207324
+   ],
+   "type": "poi",
+   "matchQuality": 235,
+   "isBest": false,
+   "parent": {
+    "id": "placeID:95301001:-1",
+    "name": "Sydney",
+    "type": "locality"
+   }
+  },
+  {
+   "id": "poiID:858291922:95982004:-1:Central Darling - Wilcannia Fire Station:Wilcannia:Central Darling - Wilcannia Fire Station:ANY:POI:4155872:3497546:GDAV:nsw",
+   "name": "Central Darling - Wilcannia Fire Station, Wilcannia",
+   "disassembledName": "Central Darling - Wilcannia Fire Station",
+   "coord": [
+    -31.561593,
+    143.374961
+   ],
+   "type": "poi",
+   "matchQuality": 235,
+   "isBest": false,
+   "parent": {
+    "id": "placeID:95982004:-1",
+    "name": "Wilcannia",
+    "type": "locality"
+   }
+  }
+ ]
+}

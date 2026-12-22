@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Metro near me</title>
+<meta name="claude:search" content="A Sydney Metro arrivals board. It finds the station nearest to you, or one you pick, and shows the next trains in each direction on either side of a line diagram, with delays, cancellations, disruptions and planned work. White on near-black, with a teal line. Also called a departure board or train tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0f10">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="sample" class="sample" hidden>Sample data. These times and notices are made up to show how the site works.</p>
+<header class="top">
+  <h1>Metro near me</h1>
+  <div class="controls">
+    <button id="locate" type="button">Use my location</button>
+    <button id="choose" type="button" aria-haspopup="dialog">All stations</button>
+  </div>
+</header>
+<main>
+  <section class="sign" aria-labelledby="name">
+    <a id="headline" class="headline" href="#notices">Checking for disruptions</a>
+    <div role="status">
+      <h2 id="name"></h2>
+      <p id="where"></p>
+    </div>
+    <ol id="track" class="track" aria-label="Stops either side"></ol>
+    <div id="board" class="board"></div>
+  </section>
+  <div class="lower">
+    <section aria-labelledby="nearby-title">
+      <h2 id="nearby-title"></h2>
+      <ul id="nearby" class="nearby"></ul>
+    </section>
+    <section id="notices" aria-labelledby="notices-title" tabindex="-1">
+      <h2 id="notices-title">Disruptions and planned work</h2>
+      <div id="alerts"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Not an official Sydney Metro or Transport for NSW site. Times and notices come from <a href="https://opendata.transport.nsw.gov.au">Transport for NSW Open Data</a>, used under Creative Commons Attribution. Times are when each train is due to leave the platform. Before a trip that matters, check <a href="https://transportnsw.info">transportnsw.info</a>.</p>
+  <p>Your location stays in your browser. Only the names of the stations you view are sent to this site. Distances are in a straight line.</p>
+</footer>
+<dialog id="stations" aria-labelledby="stations-title">
+  <div class="dialog-top">
+    <h2 id="stations-title">All stations</h2>
+    <button id="close" type="button">Close</button>
+  </div>
+  <ol id="line" class="line"></ol>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
