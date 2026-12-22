@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Metro near me</title>
+<meta name="claude:search" content="A Sydney Metro arrivals board. It finds the stations nearest to you, or one you pick, and shows the next trains in each direction with delays, cancellations, disruptions and planned work. White boards on deep teal, with a tappable line map. Also called a departure board or train tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="sample" class="sample" hidden>Sample data. These times and notices are made up to show how the site works.</p>
+<header>
+  <h1>Metro near me</h1>
+  <div class="controls">
+    <button id="locate" type="button">Use my location</button>
+    <label for="station">or pick a station</label>
+    <select id="station"><option value="">All 31 stations</option></select>
+  </div>
+  <p id="where" role="status"></p>
+</header>
+<main>
+  <a id="headline" class="headline" href="#notices" hidden></a>
+  <div id="boards"></div>
+  <nav aria-label="Stations on the line"><ol id="line"></ol></nav>
+  <section id="notices" aria-labelledby="notices-title">
+    <h2 id="notices-title">Delays, planned work and information</h2>
+    <div id="alerts"></div>
+  </section>
+</main>
+<footer>
+  <p>Not an official Sydney Metro or Transport for NSW site. Times and notices come from <a href="https://opendata.transport.nsw.gov.au">Transport for NSW Open Data</a>, used under Creative Commons Attribution. Times are when each train is due to leave the platform. Before a trip that matters, check <a href="https://transportnsw.info">transportnsw.info</a>.</p>
+  <p>Your location stays in your browser. Only the names of the stations you view are sent to this site. Distances are in a straight line.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
