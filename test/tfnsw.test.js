@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { get as httpGet } from 'node:http';
 import { createClient, parseAlerts, parseDepartures, pickStop, plainText, sydneyDateTime } from '../lib/tfnsw.js';
 import { STATIONS, byId, nearest, stationFromName } from '../public/stations.js';
 import { createApp } from '../server.js';
@@ -85,6 +86,16 @@ test('client shares requests, caches, and falls back to recent times', async () 
   await assert.rejects(client.departures('central'), { code: 'upstream' });
 });
 
+test('client stops at the daily limit and starts again the next day', async () => {
+  let time = now, sent = 0;
+  const client = createClient({ key: 'k', gap: 0, dailyCap: 2, now: () => time, fetch: async () => { sent++; return new Response('', { status: 503 }); } });
+  for (let i = 0; i < 4; i++, time += 11_000) await assert.rejects(client.alerts(), { code: i < 2 ? 'upstream' : 'quota' });
+  assert.equal(sent, 2);
+  time += 24 * 3_600_000;
+  await assert.rejects(client.alerts(), { code: 'upstream' });
+  assert.equal(sent, 3);
+});
+
 test('server: no key, bad input, no file access outside public', async (t) => {
   const app = createApp({ client: createClient({ key: '' }) });
   await new Promise((r) => app.listen(0, r));
@@ -95,4 +106,8 @@ test('server: no key, bad input, no file access outside public', async (t) => {
   assert.equal((await get('/api/departures?stations=nope')).status, 400);
   assert.equal((await get('/..%2f.env')).status, 404);
   assert.match(await (await get('/')).text(), /Metro near me/);
+  assert.match((await get('/')).headers.get('strict-transport-security'), /^max-age=\d+$/);
+  const odd = await new Promise((ok, no) => httpGet({ port: app.address().port, path: '//' }, ok).on('error', no));
+  odd.resume();
+  assert.equal(odd.statusCode, 400);
 });
