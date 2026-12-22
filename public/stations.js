@@ -16,7 +16,7 @@ export const STATIONS = [
   ['chatswood', 'Chatswood', -33.797324, 151.180887],
   ['crows-nest', 'Crows Nest', -33.825406, 151.198969],
   ['victoria-cross', 'Victoria Cross', -33.837242, 151.207528],
-  ['barangaroo', 'Barangaroo', -33.86373, 151.20298],
+  ['barangaroo', 'Barangaroo', -33.85931, 151.2026],
   ['martin-place', 'Martin Place', -33.86785, 151.21014],
   ['gadigal', 'Gadigal', -33.872838, 151.20876],
   ['central', 'Central', -33.8849, 151.2052],
@@ -33,6 +33,9 @@ export const STATIONS = [
   ['punchbowl', 'Punchbowl', -33.9254, 151.0556],
   ['bankstown', 'Bankstown', -33.91787, 151.03464],
 ].map(([id, name, lat, lon], index) => ({ id, name, lat, lon, index }));
+
+// The feed cuts times down to the minute, so a train can leave up to about a minute after its listed time.
+export const LEAVING_MS = 75_000;
 
 export const byId = new Map(STATIONS.map((s) => [s.id, s]));
 

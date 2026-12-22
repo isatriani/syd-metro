@@ -1,4 +1,4 @@
-import { STATIONS, byId, nearest } from './stations.js';
+import { LEAVING_MS, STATIONS, byId, nearest } from './stations.js';
 
 const $ = (id) => document.getElementById(id);
 const preview = document.querySelector('meta[name="metro-mode"]')?.content === 'preview';
@@ -58,6 +58,10 @@ function trainRow(d) {
       d.platform ? `, platform ${d.platform}` : ''));
 }
 
+// Notices for the headline. One about a single station counts only while that station is on show.
+const headlines = () => (state.alerts?.alerts ?? []).filter((a) => a.section === 'now' &&
+  (!a.stationOnly || state.shown.some((s) => a.stations.includes(s.id))));
+
 function board(station, first) {
   const data = state.times[station.id];
   const card = el('section', { className: 'board' },
@@ -65,14 +69,14 @@ function board(station, first) {
       el('span', { className: 'meta' }, [station.km != null && away(station.km), data?.updated && `updated ${clock(data.updated)}`].filter(Boolean).join(', '))));
   const notices = (state.alerts?.alerts ?? []).filter((a) => a.section === 'now' && a.stations.includes(station.id));
   // The page headline already shows the first urgent notice.
-  const top = state.alerts?.alerts?.find((a) => a.section === 'now');
+  const [top] = headlines();
   if (first) for (const a of notices.filter((n) => n !== top)) card.append(el('p', { className: 'flag' }, a.title));
 
   if (!data) return card.append(el('p', { className: 'empty' }, 'Loading times…')), card;
   if (data.error) return card.append(problem(data.error)), card;
   if (data.stale) card.append(el('p', { className: 'flag' }, `Transport for NSW is not responding. These times are from ${clock(data.updated)} and may be wrong.`));
 
-  const coming = data.departures.filter((d) => Date.parse(d.estimated ?? d.planned) > Date.now() - 30_000);
+  const coming = data.departures.filter((d) => Date.parse(d.estimated ?? d.planned) > Date.now() - LEAVING_MS);
   const ways = el('div', { className: 'ways' });
   for (const [direction, title, end] of [
     ['tallawong', 'Towards Tallawong', STATIONS[0]],
@@ -92,7 +96,7 @@ const SECTIONS = [['now', 'Happening now'], ['upcoming', 'Coming up'], ['info', 
 
 function drawAlerts() {
   const data = state.alerts;
-  const urgent = (data?.alerts ?? []).filter((a) => a.section === 'now');
+  const urgent = headlines();
   $('headline').hidden = !urgent.length;
   $('headline').textContent = urgent.length ? `${urgent[0].title}${urgent.length > 1 ? `, and ${urgent.length - 1} more` : ''}` : '';
   if (!data) return $('alerts').replaceChildren(el('p', {}, 'Loading notices…'));
