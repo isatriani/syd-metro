@@ -27,7 +27,7 @@ function swap(box, ...nodes) {
 }
 
 const zone = { timeZone: 'Australia/Sydney' };
-const clock = (t) => new Intl.DateTimeFormat('en-AU', { ...zone, hour: 'numeric', minute: '2-digit' }).format(new Date(t));
+const clock = (t) => new Intl.DateTimeFormat('en-AU', { ...zone, hour: 'numeric', minute: '2-digit' }).format(new Date(t)).replace(/\s/, '\u00a0');
 const day = (t) => new Intl.DateTimeFormat('en-AU', { ...zone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(t));
 const distance = (km) => (km < 1 ? `${Math.max(10, Math.round(km * 100) * 10)} m` : `${km < 10 ? km.toFixed(1) : Math.round(km)} km`);
 
@@ -108,7 +108,7 @@ function column(title, end, trains) {
   const lead = trains[next];
   const platform = (lead ?? trains[0])?.platform;
   const missed = trains.slice(0, Math.max(0, next));
-  const later = lead ? trains.slice(next + 1, next + 5) : trains.slice(0, 5);
+  const later = lead ? trains.slice(next + 1, next + 4) : trains.slice(0, 4);
   return el('div', { className: end ? 'way' : 'way elsewhere' },
     el('h3', {}, end && el('span', {}, 'Towards '), title),
     el('p', { className: 'platform' }, platform ? `Platform ${platform}` : ''),
@@ -179,7 +179,7 @@ function drawHeadline() {
   $('headline').textContent = urgent.length ? `${urgent[0].title}${urgent.length > 1 ? `, and ${urgent.length - 1} more` : ''}`
     : !state.alerts ? 'Checking for disruptions'
     : state.alerts.error ? 'Disruption notices are not available'
-    : state.alerts.alerts.length ? 'No disruptions listed for these stations. See all notices' : 'No disruptions listed';
+    : state.alerts.alerts.length ? 'No disruptions here. See all notices' : 'No disruptions listed';
 }
 
 const noticeKey = (a) => `${a.title}|${a.from}|${a.text}`;

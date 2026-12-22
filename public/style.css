@@ -1,22 +1,18 @@
 :root {
-  color-scheme: light dark;
-  --sign: light-dark(#00565b, #063b3f);
-  --on-sign: #fff;
-  --on-sign-soft: #c4e0e0;
-  --sign-rule: light-dark(#4d8b8e, #437277);
-  --ground: light-dark(#f3f7f5, #071b1d);
-  --ink: light-dark(#0b2326, #eaf5f4);
-  --soft: light-dark(#48605f, #a3c0c1);
-  --rule: light-dark(#cbd9d7, #244346);
-  --link: light-dark(#00565b, #8fdad8);
+  color-scheme: dark;
+  --ground: #0a0f10;
+  --raised: #172123;
+  --pressed: #243235;
+  --ink: #f1f6f6;
+  --soft: #97a8a9;
+  --rule: #1e292b;
+  /* Teal is the line and anything that moves you along it. */
+  --teal: #45c4bd;
   /* Yellow only ever means a disruption, a late train or a warning. */
   --alert: #ffd23f;
-  --on-alert: #1c1700;
-  --gutter: 1rem;
-  --page: 68rem;
+  --gutter: 1.25rem;
+  --page: 64rem;
 }
-:root[data-theme=light] { color-scheme: light }
-:root[data-theme=dark] { color-scheme: dark }
 
 *, ::before, ::after { box-sizing: border-box; min-width: 0 }
 html { background: var(--ground); -webkit-text-size-adjust: 100% }
@@ -26,38 +22,37 @@ ol, ul { list-style: none }
 [hidden] { display: none !important }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
 a[href], button, summary { cursor: pointer; touch-action: manipulation }
-a { color: var(--link); text-underline-offset: .15em }
+a { color: var(--teal); text-underline-offset: .15em }
 a:hover { text-decoration-thickness: 2px }
-:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px }
 #notices:focus { outline: 0 }
-mark { background: var(--alert); color: var(--on-alert); padding: 0 .3em; border-radius: 3px; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+mark { background: none; color: var(--alert); font-weight: 600 }
 .quiet { color: var(--soft); font-size: .9375rem }
 .hush { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-.sample { background: var(--alert); color: var(--on-alert); text-align: center; padding: .4rem var(--gutter); font-size: .875rem }
+.sample { color: var(--soft); text-align: center; padding: .75rem var(--gutter) 0; font-size: .875rem }
 
-/* The sign: header and chosen station share one teal field. */
-.top, .sign { background: var(--sign); color: var(--on-sign); padding-inline: max(var(--gutter), (100% - var(--page)) / 2) }
-.top :focus-visible, .sign :focus-visible { outline-color: var(--on-sign) }
+.top, .sign { background: var(--ground); color: var(--ink); padding-inline: max(var(--gutter), (100% - var(--page)) / 2) }
+.top :focus-visible, .sign :focus-visible { outline-color: var(--ink) }
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem }
-h1 { font-size: 1.125rem; font-weight: 800 }
+h1 { font-size: 1.125rem; font-weight: 600 }
 .controls { display: flex; flex-wrap: wrap; flex: 1 1 18rem; gap: .5rem }
-.controls button, #close { flex: 1; min-height: 2.75rem; padding: 0 .75rem; border: 1px solid currentcolor; border-radius: 6px; font-weight: 600 }
+.controls button, #close { flex: 1; min-height: 2.75rem; padding: 0 .75rem; border-radius: 8px; background: var(--raised); font-weight: 600 }
 .controls button { flex: 1 0 auto }
-.controls button:hover, .track button:hover { background: #ffffff24 }
-.controls button:active, .track button:active { background: #ffffff40 }
-.sign { padding-bottom: 1.25rem; overflow-x: clip }
+.controls button:hover, .track button:hover { background: var(--pressed) }
+.controls button:active, .track button:active { background: var(--rule) }
+.sign { padding-bottom: 2rem; overflow-x: clip }
 
-.headline { display: flex; align-items: center; min-height: 2.75rem; margin-inline: calc(-1 * var(--gutter)); padding: .4rem var(--gutter); color: var(--on-sign-soft); font-size: .9375rem; line-height: 1.3 }
-.headline.urgent { background: var(--alert); color: var(--on-alert); font-weight: 600 }
-.sign .headline.urgent:focus-visible { outline-color: var(--on-alert); outline-offset: -4px }
+.headline { text-decoration: none; display: flex; align-items: center; min-height: 2.75rem; margin-inline: calc(-1 * var(--gutter)); padding: .4rem var(--gutter); color: var(--soft); font-size: .9375rem; line-height: 1.3 }
+.headline.urgent { color: var(--alert); font-weight: 600 }
+.sign .headline:focus-visible { outline-offset: -4px }
 
-#name { margin-top: 1rem; text-align: center; font-size: clamp(2.125rem, 1.6rem + 2.6vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance }
-#where { min-height: 1.45em; margin-top: .25rem; text-align: center; text-wrap: balance; color: var(--on-sign-soft) }
+#name { margin-top: 1.5rem; text-align: center; font-size: clamp(2.125rem, 1.6rem + 2.6vw, 3.5rem); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance }
+#where { min-height: 1.45em; margin-top: .25rem; text-align: center; text-wrap: balance; color: var(--soft) }
 
 /* Tallawong is to the left and Bankstown to the right, matching the two columns below. */
 .track { display: grid; grid-template-columns: 1fr 2rem 1fr; margin-inline: calc(-1 * var(--gutter)); font-size: .9375rem }
 .track li { position: relative }
-.track li::before { content: ""; position: absolute; top: 1.125rem; inset-inline: 0; height: 4px; background: var(--on-sign) }
+.track li::before { content: ""; position: absolute; top: 1.125rem; inset-inline: 0; height: 2px; background: var(--teal) }
 /* The line runs off both edges of the screen, except at a terminus. */
 .track li:first-child::before { left: -50vw }
 .track li:last-child::before { right: -50vw }
@@ -65,50 +60,49 @@ h1 { font-size: 1.125rem; font-weight: 800 }
 .track .end + .here::before { left: 50% }
 .track .here:has(+ .end)::before { right: 50% }
 .track button { position: relative; width: 100%; min-height: 3.75rem; padding: 2.1rem .75rem .35rem; line-height: 1.2; border-radius: 6px }
-.track button::before, .here::after { content: ""; position: absolute; left: 50%; translate: -50% -50%; top: calc(1.125rem + 2px); border-radius: 50%; border: 4px solid var(--on-sign); background: var(--sign) }
-.track button::before { width: 1.125rem; height: 1.125rem }
-.here::after { width: 2rem; height: 2rem; background: var(--on-sign) }
+.track button::before, .here::after { content: ""; position: absolute; left: 50%; translate: -50% -50%; top: calc(1.125rem + 1px); border-radius: 50%; border: 2px solid var(--teal); background: var(--ground) }
+.track button::before { width: .75rem; height: .75rem }
+.here::after { width: 1.25rem; height: 1.25rem; background: var(--teal) }
 
-.board { margin-top: .75rem }
+.board { margin-top: 1.25rem }
 /* Hold the space the times will need, so the page below does not jump. */
 .board > .loading { min-height: 21rem }
 .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr)); gap: 1.5rem 0 }
 .way { padding-inline: .875rem }
 .way:first-child { padding-left: 0 }
 .way:last-child { padding-right: 0 }
-.way + .way { border-left: 1px solid var(--sign-rule) }
 .way:only-child { width: 100%; max-width: 24rem; margin-inline: auto; padding: 0 }
-.way h3 { font-size: 1.125rem; font-weight: 800; line-height: 1.2 }
-.way h3 span { display: block; font-size: .9375rem; font-weight: 400; color: var(--on-sign-soft) }
+.way h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.2 }
+.way h3 span { display: block; font-size: .9375rem; font-weight: 400; color: var(--soft) }
 .way.elsewhere { grid-column: 1 / -1; padding: 0; border: 0 }
-.platform { min-height: 1.45em; font-size: .9375rem; color: var(--on-sign-soft) }
-.lead { margin-top: .5rem; font-size: 3.5rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap }
+.platform { min-height: 1.45em; font-size: .9375rem; color: var(--soft) }
+.lead { margin-top: .5rem; font-size: 4rem; font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap }
 .lead span { font-size: 1.25rem; letter-spacing: 0 }
 .lead.long { font-size: 1.75rem; line-height: 2 }
 .status { display: flex; flex-wrap: wrap; gap: .1rem .5rem; margin-top: .35rem; font-size: .9375rem }
-.way ol { margin-top: .75rem; font-variant-numeric: tabular-nums }
-.way li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 .5rem; padding: .45rem 0; border-top: 1px solid var(--sign-rule) }
+.way ol { margin-top: 1rem; font-variant-numeric: tabular-nums }
+.way li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 .5rem; padding: .3rem 0 }
 .wait { font-weight: 600 }
-.clock, .extra { font-size: .875rem; color: var(--on-sign-soft) }
+.clock, .extra { font-size: .875rem; color: var(--soft) }
 .extra { flex-basis: 100% }
-.updated { margin-top: .75rem; text-align: center; font-size: .875rem; color: var(--on-sign-soft) }
+.updated { margin-top: 1.25rem; text-align: center; font-size: .875rem; color: var(--soft) }
 .stale { margin-bottom: 1rem }
 .empty { max-width: 34rem; margin-inline: auto; padding-block: 1rem }
 .sign a:not(.headline) { color: inherit }
 
 .lower, footer { max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter) }
-.lower { display: grid; gap: 2.25rem; padding-block: 1.75rem }
-.lower h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.2 }
+.lower { display: grid; gap: 2.75rem; padding-block: 2rem; border-top: 1px solid var(--rule) }
+.lower h2 { font-size: 1.375rem; font-weight: 600; line-height: 1.2 }
 
 .nearby li { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: .875rem 0; border-bottom: 1px solid var(--rule) }
 .nearby h3 { font-size: 1.125rem }
-.nearby button { font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--link); text-underline-offset: .2em }
+.nearby button { font-weight: 600; text-align: left; color: var(--teal) }
 /* The whole row is the tap target. */
 .nearby button::after { content: ""; position: absolute; inset: 0 }
-.nearby button:hover { text-decoration-thickness: 2px }
-.nearby li:active { background: var(--rule) }
+.nearby button:hover { text-decoration: underline; text-underline-offset: .2em }
+.nearby li:active { background: var(--raised) }
 .nearby button:focus-visible { outline: 0 }
-.nearby li:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px }
+.nearby li:has(:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px }
 .nearby dl, .nearby p { flex-basis: 100%; margin-top: .25rem }
 .nearby dl div { display: flex; justify-content: space-between; gap: 1rem }
 .nearby dt { flex: none; color: var(--soft) }
@@ -125,7 +119,7 @@ summary::before, summary::after { content: ""; position: absolute; right: .25rem
 summary::after { rotate: 90deg }
 [open] > summary::after { display: none }
 summary:hover .title { text-decoration: underline }
-summary:active { background: var(--rule) }
+summary:active { background: var(--raised) }
 .title, .title + .quiet { display: block }
 .title { font-weight: 600; line-height: 1.35 }
 .notice p { max-width: 65ch; padding-bottom: .875rem; white-space: pre-line; overflow-wrap: anywhere }
@@ -134,23 +128,23 @@ footer { display: grid; gap: .75rem; padding-block: 0 2rem; font-size: .875rem; 
 footer p { max-width: 75ch }
 
 dialog { width: min(100%, 26rem); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--ground); color: var(--ink); overflow-y: auto; overscroll-behavior: contain }
-dialog::backdrop { background: #031315a6 }
-.dialog-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem var(--gutter); background: var(--sign); color: var(--on-sign) }
-.dialog-top h2 { font-size: 1.125rem; font-weight: 800 }
+dialog::backdrop { background: #000000b3 }
+.dialog-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem var(--gutter); background: var(--ground); color: var(--ink) }
+.dialog-top h2 { font-size: 1.125rem; font-weight: 600 }
 #close { flex: none }
-#close:hover { background: #ffffff24 }
-#close:active { background: #ffffff40 }
-#close:focus-visible { outline-color: var(--on-sign) }
+#close:hover { background: var(--pressed) }
+#close:active { background: var(--rule) }
+#close:focus-visible { outline-color: var(--ink) }
 .line { padding: .75rem var(--gutter) 1rem }
 .line button { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; width: 100%; min-height: 2.75rem; padding: .25rem .5rem .25rem 2.5rem; text-align: left; border-radius: 4px }
-.line button::before { content: ""; position: absolute; left: calc(1rem - 2px); top: 0; bottom: 0; width: 4px; background: var(--link) }
+.line button::before { content: ""; position: absolute; left: calc(1rem - 1px); top: 0; bottom: 0; width: 2px; background: var(--teal) }
 .line li:first-child button::before { top: 50% }
 .line li:last-child button::before { bottom: 50% }
-.line button::after { content: ""; position: absolute; left: 1rem; top: 50%; translate: -50% -50%; width: 1rem; height: 1rem; border-radius: 50%; border: 3px solid var(--link); background: var(--ground) }
-.line [aria-current] { font-weight: 800 }
-.line [aria-current]::after { width: 1.5rem; height: 1.5rem; background: var(--link) }
-.line button:hover { background: var(--rule) }
-.line button:active { background: var(--rule); text-decoration: underline }
+.line button::after { content: ""; position: absolute; left: 1rem; top: 50%; translate: -50% -50%; width: .75rem; height: .75rem; border-radius: 50%; border: 2px solid var(--teal); background: var(--ground) }
+.line [aria-current] { font-weight: 600 }
+.line [aria-current]::after { width: 1.25rem; height: 1.25rem; background: var(--teal) }
+.line button:hover { background: var(--raised) }
+.line button:active { background: var(--pressed); text-decoration: underline }
 .line button:focus-visible { outline-offset: -3px }
 
 /* Wide enough for the title and both buttons on one row. */
@@ -163,9 +157,8 @@ dialog::backdrop { background: #031315a6 }
 @media (min-width: 44rem) {
   .nearby { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem }
   .nearby li { align-content: start }
-  .lead { font-size: 4.5rem }
+  .lead { font-size: 5.5rem }
   .headline { margin-inline: 0; padding-inline: 0 }
-  .headline.urgent { padding-inline: .875rem; border-radius: 6px }
 }
 @media (min-width: 64rem) {
   .lower { grid-template-columns: 5fr 7fr; gap: 4rem; padding-block: 2.5rem }
