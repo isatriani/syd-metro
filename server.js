@@ -15,6 +15,7 @@ const HEADERS = {
   'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
   'Permissions-Policy': 'geolocation=(self)',
   'Referrer-Policy': 'no-referrer',
+  'Strict-Transport-Security': 'max-age=86400',
   'X-Content-Type-Options': 'nosniff',
 };
 
@@ -31,6 +32,7 @@ export function createApp({ client, demo = false }) {
   return createServer(async (req, res) => {
     try {
       if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
+      if (!URL.canParse(req.url, 'http://localhost')) return send(res, 400, { error: 'address' });
       const url = new URL(req.url, 'http://localhost');
       if (url.pathname === '/api/departures') {
         const ids = [...new Set((url.searchParams.get('stations') ?? '').split(','))].filter(Boolean);
